@@ -1,0 +1,59 @@
+﻿CÀI "CSV TOẠ ĐỘ VIỆT NAM" VÀO QGIS
+==================================
+Đọc tờ này là đủ. Không cần biết gì về máy tính.
+
+
+CẦN CÓ TRƯỚC
+------------
+Máy đã cài QGIS (bản 3.22 trở lên). Chưa có thì tải miễn phí ở qgis.org
+→ Download → Long Term Version, cài xong rồi quay lại đây.
+
+
+CÀI: 3 BƯỚC
+-----------
+1. ĐÓNG QGIS lại. (Bắt buộc. Đang mở thì cài xong sẽ mất tác dụng.)
+
+2. Bấm đúp vào file:   CaiDat_CSV2SHP_VN_3.0.0.exe
+
+3. Bấm nút xanh "CÀI ĐẶT VÀO QGIS", chờ vài giây. Xong.
+
+Không cần quyền quản trị (admin), không ghi gì vào Program Files.
+
+
+WINDOWS BÁO "Windows protected your PC"?
+----------------------------------------
+Vì file chưa mua chữ ký số, không phải vì có virus.
+Bấm dòng chữ nhỏ "More info" (Thông tin thêm) → bấm "Run anyway" (Vẫn chạy).
+
+Nếu phần mềm diệt virus chặn: cho phép file này, hoặc dùng cách cài bằng
+file .zip ở cuối tờ này.
+
+
+DÙNG Ở ĐÂU TRONG QGIS
+---------------------
+Mở QGIS → thanh menu "Vector" → "CSV toạ độ Việt Nam" → "Bảng điều khiển".
+Bảng điều khiển hiện ra bên phải, làm lần lượt từ trên xuống.
+
+Lần mở đầu tiên, plugin tự thêm các hệ toạ độ VN-2000 và WGS 84 TM vào QGIS
+(khoảng 7 giây, chỉ một lần). Sau đó gõ "VN-2000" hay "107-45" vào bất kỳ ô
+chọn hệ toạ độ nào của QGIS là tìm thấy.
+
+Hướng dẫn đầy đủ nằm ngay trong QGIS:
+menu Vector → "CSV toạ độ Việt Nam" → "Hướng dẫn sử dụng".
+
+
+CẬP NHẬT BẢN MỚI
+----------------
+Đóng QGIS, chạy file .exe mới, bấm "CÀI ĐẶT VÀO QGIS". Bản cũ tự được thay.
+
+
+GỠ RA
+-----
+Đóng QGIS, chạy lại file .exe, bấm "Gỡ cài đặt" ở góc dưới.
+Dữ liệu, bản đồ và các plugin khác của bạn không bị ảnh hưởng.
+
+
+CÁCH KHÁC (cho người đã quen QGIS)
+----------------------------------
+Trong QGIS: Plugins → Manage and Install Plugins → thẻ "Install from ZIP"
+→ chọn file csv2shp_vn.zip → Install Plugin.

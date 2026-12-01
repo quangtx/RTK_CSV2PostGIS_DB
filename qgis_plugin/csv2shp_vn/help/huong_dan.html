@@ -1,0 +1,144 @@
+﻿<html><head><meta charset="utf-8"><title>CSV toạ độ Việt Nam – Hướng dẫn</title></head>
+<body style="font-family:Segoe UI,DejaVu Sans,Arial,sans-serif;font-size:10pt;color:#1a1a1a;margin:0;padding:8px;">
+
+<table width="100%" cellpadding="12" cellspacing="0" bgcolor="#1b6ca8"><tr><td>
+<div style="color:#ffffff;font-size:16pt;font-weight:bold;">CSV toạ độ Việt Nam 3.0</div>
+<div style="color:#cfe3f3;">Đọc bảng toạ độ, dò hệ toạ độ VN-2000 / WGS 84 TM, xuất lớp điểm – toàn bộ trong QGIS</div>
+</td></tr></table>
+
+<h3 style="color:#1b6ca8;">Mục lục</h3>
+<ol>
+<li><a href="#mo">Mở công cụ</a></li>
+<li><a href="#buoc">Bảng điều khiển: 5 bước</a></li>
+<li><a href="#crs">Hệ toạ độ Việt Nam trong QGIS</a></li>
+<li><a href="#bay">Cái bẫy 224 m và quy ước 7 tham số</a></li>
+<li><a href="#dinhdang">Shapefile hay GeoPackage</a></li>
+<li><a href="#processing">Processing: hàng loạt, Model, Python</a></li>
+<li><a href="#kiemtra">Tự kiểm tra sau khi ghi</a></li>
+<li><a href="#suco">Xử lý sự cố</a></li>
+</ol>
+
+<a name="mo"></a><h3 style="color:#1b6ca8;">1. Mở công cụ</h3>
+<ul>
+<li><b>Bảng điều khiển</b>: menu <b>Vector → CSV toạ độ Việt Nam → Bảng điều khiển…</b> hoặc nút
+ghim bản đồ trên thanh công cụ Vector. Bảng gắn vào cạnh phải cửa sổ QGIS, kéo sang cạnh khác
+hoặc xếp thành tab như mọi bảng của QGIS.</li>
+<li><b>Chuột phải</b> vào một lớp trong bảng <i>Layers</i> → <i>Chuyển sang lớp điểm (CSV toạ độ VN)…</i>,
+hoặc vào một file CSV trong bảng <i>Browser</i> → <i>Mở bằng CSV toạ độ Việt Nam</i>.</li>
+<li><b>Processing Toolbox</b> (<code>Ctrl+Alt+T</code>) → nhóm <i>CSV toạ độ Việt Nam</i>: bốn thuật toán,
+dùng cho chạy hàng loạt, Model và Python.</li>
+</ul>
+
+<a name="buoc"></a><h3 style="color:#1b6ca8;">2. Bảng điều khiển: 5 bước</h3>
+<table width="100%" cellpadding="6" cellspacing="0" style="border:1px solid #d7dde3;">
+<tr bgcolor="#eef3f8"><th align="left">Bước</th><th align="left">Việc làm</th></tr>
+<tr><td valign="top"><b>1. Nguồn</b></td><td>Chọn lớp có sẵn trong dự án (CSV, Excel, DBF, GeoPackage…) hoặc bấm nút mở file CSV.
+File CSV được đọc bằng trình đọc <i>Delimited Text</i> của QGIS với <b>bảng mã và dấu phân cách tự dò</b>
+(UTF-8, Windows-1258…, dấu phẩy thập phân kiểu Excel tiếng Việt). Đọc sai thì chọn lại ở hai ô
+<i>Bảng mã / Phân cách</i> rồi bấm <i>Đọc lại</i>. Lớp CSV kéo–thả (GDAL mở, mọi cột là chuỗi) có nút
+<i>Mở lại đúng cách</i>.</td></tr>
+<tr bgcolor="#f7f9fb"><td valign="top"><b>2. Phân tích</b></td><td>Tự chạy nền. Dò cột toạ độ <b>theo miền giá trị</b>
+(cột tên <i>lat</i> chứa 2 334 464 là Northing), và nếu bảng có cả kinh/vĩ độ lẫn toạ độ mét thì
+<b>giải kinh tuyến trục, múi, datum</b> bằng chính dữ liệu. Bảng chỉ có X/Y thì dùng cột máy RTK ghi
+(ví dụ <code>WGS84:107.75:3</code>) nếu có. Thẻ <b>Báo cáo</b> có bảng xếp hạng và hồ sơ từng cột.</td></tr>
+<tr><td valign="top"><b>3. Toạ độ</b></td><td>Cột X/Y và hệ nguồn đã điền sẵn – kiểm tra lại. Hệ đích chọn bằng hộp chọn hệ toạ độ
+của QGIS hoặc nút <b>VN</b> (theo kinh tuyến trục, hoặc theo tỉnh). Dòng chữ bên dưới báo kết quả
+<i>kiểm tra ngược</i> và báo khi hai hệ khác datum (toạ độ đổi khoảng 190–230 m là đúng).</td></tr>
+<tr bgcolor="#f7f9fb"><td valign="top"><b>4. Trường</b></td><td>Bảng sửa trường của QGIS (giống <i>Refactor fields</i>): đổi tên, đổi kiểu, độ rộng,
+xoá, sắp xếp. Thêm trường hằng số bằng biểu thức <code>'RTK Hải Phòng'</code>, hoặc trường tính toán
+như <code>"elev" + 100</code>. <i>Chuẩn hoá tên SHP</i> xem trước tên ≤10 ký tự không dấu.</td></tr>
+<tr><td valign="top"><b>5. Đầu ra</b></td><td>Ô đầu ra của Processing: lớp tạm, GeoPackage, Shapefile, PostGIS… Bấm <b>Chạy</b>:
+thuật toán chạy trong Task Manager của QGIS (thanh tiến trình góc dưới), xong thì lớp tự nạp vào dự
+án. Menu <i>Thêm</i>: mở hộp thoại Processing, chạy hàng loạt, sao chép lệnh Python / qgis_process.
+Mỗi lần chạy có trong <b>Processing → History</b>.</td></tr>
+</table>
+
+<a name="crs"></a><h3 style="color:#1b6ca8;">3. Hệ toạ độ Việt Nam trong QGIS</h3>
+<p>Khi nạp lần đầu, plugin thêm vào <i>User-defined CRS</i> của QGIS (chạy nền, khoảng 7 giây, một lần):</p>
+<ul>
+<li><b>VN-2000 / TM-3 ddd-mm (QĐ05/2007)</b> – 18 kinh tuyến trục (Thông tư 973/2001/TT-TCĐC và lưới
+quốc gia 102°, 105°, 108°), 7 tham số dịch datum QĐ 05/2007/QĐ-BTNMT;</li>
+<li><b>VN-2000 / TM-6 105-00, 111-00 (QĐ05/2007)</b> và <b>VN-2000 kinh/vĩ độ (QĐ05/2007)</b>;</li>
+<li><b>WGS 84 / TM-3 ddd-mm (máy RTK)</b> – cùng 18 kinh tuyến, không dịch datum.</li>
+</ul>
+<p>Từ đó <b>mọi hộp chọn hệ toạ độ</b> của QGIS (dự án, lớp, Reproject, Add Delimited Text, bản in…)
+đều có các hệ này: gõ <code>VN-2000</code>, <code>RTK</code> hoặc <code>107-45</code> để lọc. Trước khi thêm, mỗi hệ
+được chiếu thử và so với công thức độc lập (sai lệch cho phép 1 mm).</p>
+<p>Menu <i>Vector → CSV toạ độ Việt Nam</i> có <i>Đăng ký lại</i> và <i>Gỡ các hệ toạ độ do plugin đã thêm</i>.</p>
+<table width="100%" cellpadding="6" cellspacing="0" bgcolor="#fff4d6"><tr><td style="color:#7a5200;">
+Gợi ý tỉnh → kinh tuyến trục lấy từ Bảng 4, TT 973/2001 (địa giới trước năm 2025), đã đối chiếu với
+phạm vi sử dụng của EPSG. Với hồ sơ địa chính, hãy xác nhận kinh tuyến trục với Sở TN&amp;MT địa phương;
+cách chắc chắn nhất vẫn là để công cụ giải từ dữ liệu có cả kinh/vĩ độ.
+</td></tr></table>
+
+<a name="bay"></a><h3 style="color:#1b6ca8;">4. Cái bẫy 224 m và quy ước 7 tham số</h3>
+<p>Hai thứ cùng bị gọi là “VN-2000”: <b>VN-2000 quốc gia</b> (có 7 tham số dịch datum, dùng cho hồ sơ
+địa chính) và <b>WGS 84 TM</b> (chiếu thẳng trên WGS84, phần lớn máy RTK cầm tay xuất ra). Hai hệ
+lệch nhau 190–230 m; chọn nhầm thì bản đồ vẫn “trông có vẻ đúng”. Bước 2 cho con số phân biệt
+(ví dụ 0,0004 m so với 224 m).</p>
+<p><b>Quy ước 7 tham số.</b> Plugin dùng bộ số QĐ 05/2007 dạng <code>+towgs84</code> (quy ước position
+vector) – như bản 2.x và phần lớn hướng dẫn QGIS ở Việt Nam. CSDL EPSG ghi cùng bộ số theo quy ước
+coordinate frame (EPSG:6960); các mã EPSG VN-2000 (5896–5899, 9205–9218, 3405–3406) vì vậy chênh
+khoảng <b>0,75 m</b> so với hệ “(QĐ05/2007)”. Chọn mã EPSG thì toạ độ tính theo EPSG; công cụ ghi rõ
+điều này trong nhật ký.</p>
+
+<a name="dinhdang"></a><h3 style="color:#1b6ca8;">5. Shapefile hay GeoPackage</h3>
+<ul>
+<li><b>GeoPackage</b> (khuyên dùng): giữ đủ định nghĩa hệ toạ độ, tên trường có dấu và dài, không giới
+hạn 2 GB.</li>
+<li><b>Shapefile</b>: công cụ tự rút gọn tên ≤10 ký tự, đặt độ rộng trường đủ chứa dữ liệu, ép bảng mã
+<b>UTF-8</b> (kèm .cpg) và ghi <b>.prj dạng WKT1_GDAL</b> để giữ 7 tham số dịch datum (dạng ESRI mặc định
+làm mất chúng). Phần mềm chỉ đọc .prj kiểu ESRI (như ArcGIS) có thể không hiểu 7 tham số – toạ độ
+trong file vẫn đúng.</li>
+</ul>
+
+<a name="processing"></a><h3 style="color:#1b6ca8;">6. Processing: hàng loạt, Model, Python</h3>
+<table width="100%" cellpadding="5" cellspacing="0" style="border:1px solid #d7dde3;">
+<tr bgcolor="#eef3f8"><th align="left">Mã</th><th align="left">Việc</th></tr>
+<tr><td><code>csv2shp_vn:analyzecsv</code></td><td>Phân tích bảng toạ độ → báo cáo + cột X/Y + hệ nguồn (WKT2/EPSG)</td></tr>
+<tr><td><code>csv2shp_vn:csvtopoints</code></td><td>Bảng toạ độ → lớp điểm</td></tr>
+<tr><td><code>csv2shp_vn:solvemeridian</code></td><td>Giải kinh tuyến trục từ lớp có trường X/Y</td></tr>
+<tr><td><code>csv2shp_vn:registercrs</code></td><td>Đăng ký / gỡ hệ toạ độ VN (dùng với qgis_process)</td></tr>
+</table>
+<p>Chạy hàng loạt: chuột phải thuật toán 2 → <i>Execute as Batch Process</i>. Trong Model, nối đầu ra
+<i>Hệ toạ độ nguồn</i> của thuật toán 1 vào ô hệ nguồn của thuật toán 2. Python Console:</p>
+<pre style="background:#f4f6f8;padding:6px;">import processing
+info = processing.run("csv2shp_vn:analyzecsv", {"INPUT": r"D:/du_lieu/RTK_HP.csv"})
+res = processing.run("csv2shp_vn:csvtopoints", {
+    "INPUT": r"D:/du_lieu/RTK_HP.csv",
+    "X_FIELD": info["X_COL"], "Y_FIELD": info["Y_COL"],
+    "SRC_CRS": info["SRC_CRS"],                      # WKT2 - an toàn
+    "DST_CRS": "VN2000:107.75:3",                    # khoá hệ, xem ghi chú
+    "OUTPUT": r"D:/du_lieu/RTK_HP_VN2000.gpkg"})
+print(res["N_WRITTEN"], res["VALUE_ERROR"], res["DISPLAY_ERROR"])</pre>
+<p>Ghi chú: ô hệ toạ độ của các thuật toán nhận <code>EPSG:xxxx</code>, chuỗi WKT, và <b>khoá hệ</b> cùng kiểu
+máy RTK ghi: <code>VN2000:107.75:3</code>, <code>WGS84:105.75:3</code>, <code>VN2000:105:6</code>, <code>VN2000:geog</code>
+(kinh tuyến viết số thập phân hoặc <code>107-45</code>). Khoá và WKT dùng được trên mọi máy, còn
+<code>USER:xxxxx</code> thay đổi theo máy. Tham số kiểu bản 2.x (<code>SRC_MODE</code>, <code>DST_MODE</code>,
+<code>DST_MERIDIAN</code>…) và chuỗi <code>PROJ4:</code> cũ vẫn đọc được và được dựng lại đúng.</p>
+
+<a name="kiemtra"></a><h3 style="color:#1b6ca8;">7. Tự kiểm tra sau khi ghi</h3>
+<p>Sau khi ghi, công cụ đọc lại lớp kết quả và đo trên tối đa 300 điểm:</p>
+<ul>
+<li><b>Sai số giá trị</b>: toạ độ đã ghi so với công thức độc lập (hệ VN);</li>
+<li><b>Sai số hiển thị</b>: QGIS chiếu lớp vừa mở lại về WGS84, so với vị trí gốc – bắt lỗi hệ toạ độ
+ghi kèm file;</li>
+<li><b>Thuộc tính</b>: giá trị đọc lại có khớp giá trị đã ghi (bắt lỗi tràn độ rộng trường DBF).</li>
+</ul>
+<p>Sai số hiển thị khoảng 0,7 mm với VN-2000 là giới hạn của phép dịch datum 2D (PROJ cũng vậy).
+Vượt 1 cm thì công cụ cảnh báo; bật <i>Dừng nếu kiểm tra hệ toạ độ báo lỗi</i> để dừng hẳn.</p>
+
+<a name="suco"></a><h3 style="color:#1b6ca8;">8. Xử lý sự cố</h3>
+<table width="100%" cellpadding="5" cellspacing="0" style="border:1px solid #d7dde3;">
+<tr bgcolor="#eef3f8"><th align="left">Hiện tượng</th><th align="left">Cách xử lý</th></tr>
+<tr><td>Chữ tiếng Việt lỗi (�)</td><td>Chọn lại <i>Bảng mã</i> ở bước 1 (Windows-1258 cho file cũ) rồi <i>Đọc lại</i>.</td></tr>
+<tr><td>“Không tự dò được hệ toạ độ nguồn”</td><td>Bảng không có đồng thời kinh/vĩ độ và toạ độ mét: chọn hệ nguồn bằng nút <b>VN</b>.</td></tr>
+<tr><td>Kiểm tra ngược báo ngoài Việt Nam</td><td>Sai kinh tuyến trục, nhầm múi, hoặc đảo cột X/Y.</td></tr>
+<tr><td>Không thấy hệ VN trong hộp chọn</td><td>Menu <i>Vector → CSV toạ độ Việt Nam → Đăng ký lại hệ toạ độ</i>.</td></tr>
+<tr><td>Giá trị thuộc tính đọc lại khác</td><td>Độ rộng trường Shapefile quá nhỏ: tăng ở bước 4 hoặc ghi GeoPackage.</td></tr>
+<tr><td>Muốn cài/cập nhật cho máy khác</td><td><i>Plugins → Manage and Install Plugins → Install from ZIP</i>, hoặc thêm kho plugin
+<code>plugins.xml</code> (trong thư mục <code>dist</code>) ở thẻ <i>Settings</i> để QGIS tự báo bản mới.</td></tr>
+</table>
+<p style="color:#5b6670;">Nguồn: Thông tư 973/2001/TT-TCĐC (Bảng 4); QĐ 05/2007/QĐ-BTNMT; CSDL EPSG (EPSG:6960, 5896–5899, 9205–9218).</p>
+</body></html>
+

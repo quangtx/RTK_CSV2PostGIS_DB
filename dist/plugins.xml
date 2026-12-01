@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugins>
+  <pyqgis_plugin name="CSV toạ độ Việt Nam" version="3.0.0" plugin_id="csv2shp_vn">
+    <description>Đọc bảng toạ độ (CSV, Excel, DBF…), tự dò cột X/Y và kinh tuyến trục VN-2000 / WGS 84 TM, xuất lớp điểm – toàn bộ trong QGIS.</description>
+    <about>Plugin làm mọi việc bên trong QGIS, không có chương trình chạy riêng.
+• Bảng điều khiển gắn vào cửa sổ QGIS (menu Vector &gt; CSV toạ độ Việt Nam, hoặc nút trên thanh công cụ Vector): chọn/mở bảng toạ độ, phân tích tự động, chọn hệ toạ độ bằng hộp chọn của QGIS, sửa trường bằng bảng Field mapping, ghi ra mọi định dạng Processing hỗ trợ.
+• Tự thêm vào danh sách hệ toạ độ của QGIS các múi VN-2000 (7 tham số QĐ 05/2007) và WGS 84 TM (kiểu máy RTK) cho mọi kinh tuyến trục tỉnh – dùng được ở mọi nơi trong QGIS. Mỗi hệ được đối chiếu với công thức độc lập trước khi thêm.
+• Bốn thuật toán Processing: phân tích bảng toạ độ, bảng toạ độ → lớp điểm, giải kinh tuyến trục từ lớp có sẵn, đăng ký hệ toạ độ. Chạy được hàng loạt, trong Model, từ Python Console và qgis_process.
+• Mọi phép chuyển đổi do bộ máy của QGIS thực hiện; sau khi ghi, công cụ đọc lại lớp và đo sai số giá trị lẫn hiển thị.</about>
+    <version>3.0.0</version>
+    <qgis_minimum_version>3.22</qgis_minimum_version>
+    <homepage>https://example.invalid/repo</homepage>
+    <file_name>csv2shp_vn.zip</file_name>
+    <icon></icon>
+    <author_name>RTK-GNSS workflow</author_name>
+    <download_url>file:///D:/9%20claude/rtk-gnss/csv2shp_vn/dist/csv2shp_vn.zip</download_url>
+    <uploaded_by>RTK-GNSS workflow</uploaded_by>
+    <create_date>2026-09-18</create_date>
+    <update_date>2026-09-18</update_date>
+    <experimental>False</experimental>
+    <deprecated>False</deprecated>
+    <tracker>https://example.invalid/issues</tracker>
+    <repository>https://example.invalid/repo</repository>
+    <tags>vn2000,vietnam,csv,rtk,gnss,crs,wgs84,transverse mercator,processing</tags>
+    <downloads>0</downloads>
+    <average_vote>0</average_vote>
+    <rating_votes>0</rating_votes>
+    <external_dependencies></external_dependencies>
+    <server>False</server>
+  </pyqgis_plugin>
+</plugins>

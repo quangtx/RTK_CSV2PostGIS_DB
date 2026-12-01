@@ -1,0 +1,25 @@
+[general]
+name=CSV toạ độ Việt Nam
+qgisMinimumVersion=3.22
+description=Đọc bảng toạ độ (CSV, Excel, DBF…), tự dò cột X/Y và kinh tuyến trục VN-2000 / WGS 84 TM, xuất lớp điểm – toàn bộ trong QGIS.
+about=Plugin làm mọi việc bên trong QGIS, không có chương trình chạy riêng.
+    • Bảng điều khiển gắn vào cửa sổ QGIS (menu Vector > CSV toạ độ Việt Nam, hoặc nút trên thanh công cụ Vector): chọn/mở bảng toạ độ, phân tích tự động, chọn hệ toạ độ bằng hộp chọn của QGIS, sửa trường bằng bảng Field mapping, ghi ra mọi định dạng Processing hỗ trợ.
+    • Tự thêm vào danh sách hệ toạ độ của QGIS các múi VN-2000 (7 tham số QĐ 05/2007) và WGS 84 TM (kiểu máy RTK) cho mọi kinh tuyến trục tỉnh – dùng được ở mọi nơi trong QGIS. Mỗi hệ được đối chiếu với công thức độc lập trước khi thêm.
+    • Bốn thuật toán Processing: phân tích bảng toạ độ, bảng toạ độ → lớp điểm, giải kinh tuyến trục từ lớp có sẵn, đăng ký hệ toạ độ. Chạy được hàng loạt, trong Model, từ Python Console và qgis_process.
+    • Mọi phép chuyển đổi do bộ máy của QGIS thực hiện; sau khi ghi, công cụ đọc lại lớp và đo sai số giá trị lẫn hiển thị.
+version=3.0.0
+author=RTK-GNSS workflow
+email=truongxuanquang@gmail.com
+tracker=https://example.invalid/issues
+repository=https://example.invalid/repo
+homepage=https://example.invalid/repo
+category=Vector
+icon=icon.png
+tags=vn2000,vietnam,csv,rtk,gnss,crs,wgs84,transverse mercator,processing
+experimental=False
+deprecated=False
+hasProcessingProvider=yes
+changelog=3.0.0 Dựng lại toàn bộ bên trong QGIS: bảng điều khiển gắn vào cửa sổ QGIS dùng widget gốc (chọn hệ toạ độ, Field mapping, ô đầu ra Processing); đăng ký hệ VN-2000/WGS 84 TM vào danh sách hệ toạ độ của QGIS; mọi phép chuyển đổi qua QgsCoordinateTransform; CSV đọc bằng trình đọc delimitedtext của QGIS (tự dò bảng mã, dấu phân cách, dấu phẩy thập phân); nhận cả Excel/DBF/lớp trong dự án; tự kiểm tra sau khi ghi. Sửa 4 lỗi của 2.x: lệch 224 m khi nối bước 1 → bước 2 (A) và khi nguồn WGS84 TM → VN-2000 (B), .prj Shapefile mất TOWGS84 (C), Shapefile mất dấu tiếng Việt khi chạy từ hộp thoại (D). Sửa gợi ý tỉnh theo TT 973/2001 (Thái Bình, Nam Định, Hải Dương là 105°30′) và bỏ kinh tuyến 102,17° sai.
+    2.1.0 Chỉ còn plugin QGIS: bỏ bản chạy độc lập (.exe) và trình cài riêng.
+    2.0.0 Chuyển hẳn sang Processing.
+    1.0.0 Bản đầu: hộp thoại 4 bước + một thuật toán Processing.
